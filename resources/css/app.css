@@ -1,0 +1,117 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-display: 'Outfit', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-brand: 'Lilita One', 'Outfit', ui-sans-serif, system-ui, sans-serif;
+
+    /* Palet diambil dari logo Soraya Steam */
+    --color-cream: #fbf6ea;
+    --color-sun: #f7b924;
+    --color-sun-dark: #dc9f0c;
+    --color-tomato: #e0442c;
+    --color-tomato-dark: #b8321d;
+    --color-sky: #5ab7dc;
+    --color-sky-light: #d6eef8;
+    --color-night: #0d1013;
+    --color-night-2: #151a1f;
+    --color-night-3: #1e252c;
+
+    --animate-float: float 7s ease-in-out infinite;
+    --animate-marquee: marquee 30s linear infinite;
+    --animate-glow: glow 8s ease-in-out infinite alternate;
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-12px); }
+    }
+
+    @keyframes marquee {
+        from { transform: translateX(0); }
+        to { transform: translateX(-50%); }
+    }
+
+    @keyframes glow {
+        from { transform: translate(0, 0) scale(1); }
+        to { transform: translate(40px, -30px) scale(1.15); }
+    }
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 6rem;
+    }
+
+    h1, h2, h3 {
+        @apply font-display tracking-tight;
+    }
+}
+
+@layer components {
+    .btn-primary {
+        @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-sun to-tomato px-7 py-3.5 font-semibold text-night shadow-lg shadow-tomato/25 transition duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-tomato/40 focus:outline-none focus-visible:ring-4 focus-visible:ring-sun/40;
+    }
+
+    .btn-glass {
+        @apply inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-7 py-3.5 font-semibold text-white backdrop-blur-md transition duration-300 hover:border-white/30 hover:bg-white/10;
+    }
+
+    .btn-dark {
+        @apply inline-flex items-center justify-center gap-2 rounded-full bg-night px-7 py-3.5 font-semibold text-white transition duration-300 hover:-translate-y-0.5 hover:bg-night-3;
+    }
+
+    .eyebrow {
+        @apply inline-flex items-center gap-2 rounded-full border border-tomato/15 bg-tomato/5 px-4 py-1.5 text-xs font-bold tracking-[0.18em] text-tomato uppercase;
+    }
+
+    .eyebrow-dark {
+        @apply inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-xs font-bold tracking-[0.18em] text-sun uppercase backdrop-blur;
+    }
+
+    .text-gradient {
+        @apply bg-gradient-to-r from-sun via-[#f58a2a] to-tomato bg-clip-text text-transparent;
+    }
+
+    .card {
+        @apply rounded-3xl border border-black/5 bg-white shadow-[0_1px_2px_rgba(0,0,0,.04),0_12px_40px_-12px_rgba(13,16,19,.12)];
+    }
+
+    /* Efek cahaya mengikuti kursor (posisi di-set oleh JS) */
+    .spotlight {
+        @apply relative isolate overflow-hidden;
+    }
+
+    .spotlight::before {
+        content: '';
+        @apply pointer-events-none absolute inset-0 -z-10 opacity-0 transition-opacity duration-500;
+        background: radial-gradient(420px circle at var(--x, 50%) var(--y, 50%), rgba(247, 185, 36, .16), transparent 45%);
+    }
+
+    .spotlight:hover::before {
+        @apply opacity-100;
+    }
+
+    .form-input {
+        @apply w-full rounded-2xl border border-slate-200 bg-slate-50/60 px-4 py-3.5 text-night placeholder:text-slate-400 transition focus:border-sun focus:bg-white focus:ring-4 focus:ring-sun/20 focus:outline-none;
+    }
+
+    .reveal {
+        @apply translate-y-6 opacity-0 blur-[2px] transition duration-700 ease-out;
+    }
+
+    .reveal.is-visible {
+        @apply translate-y-0 opacity-100 blur-none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; filter: none; }
+    .animate-float, .animate-marquee, .animate-glow { animation: none; }
+}
